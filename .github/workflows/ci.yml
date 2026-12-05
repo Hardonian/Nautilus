@@ -89,8 +89,9 @@ jobs:
       - name: Build deterministic Docker image
         if: hashFiles('Dockerfile') != ''
         run: |
-          docker build --no-cache --pull -t $(basename ${{ github.repository }}):local .
-          docker save $(basename ${{ github.repository }}):local | sha256sum > docker-hash.txt
+          image="${GITHUB_REPOSITORY,,}:local"
+          docker build --no-cache --pull -t "$image" .
+          docker save "$image" | sha256sum > docker-hash.txt
       - uses: actions/upload-artifact@v4
         with:
           name: docker-hash

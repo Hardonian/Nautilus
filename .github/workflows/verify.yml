@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install ripgrep for truth inventory
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+
       - name: Fast truth and drift gates
         run: npm run verify:status-truth && npm run verify:version-drift
 
